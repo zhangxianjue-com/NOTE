@@ -25,6 +25,10 @@ export default defineConfig({
           text: "人工智能",
           items: [{ text: "AI 学习笔记", link: "/ai/" }],
         },
+        {
+          text: "n8n",
+          items: [{ text: "n8n 入门", link: "/ai/n8n/" }],
+        },
       ],
       "/shushu/": [
         {
