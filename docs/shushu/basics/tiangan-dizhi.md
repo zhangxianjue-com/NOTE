@@ -23,4 +23,6 @@ title: "天干地支"
 
 :::
 
+![天干地支（水墨风）](/diagrams/shushu/tiangan-dizhi.svg)
+
 # FAQ 常见问题

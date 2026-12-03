@@ -27,4 +27,6 @@ title: "六爻"
 
 :::
 
+![六爻（水墨风）](/diagrams/shushu/liuyao.svg)
+
 # FAQ 常见问题

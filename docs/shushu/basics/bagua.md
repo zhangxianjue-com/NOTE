@@ -25,4 +25,6 @@ title: "八卦"
 
 :::
 
+![八卦（水墨风）](/diagrams/shushu/bagua.svg)
+
 # FAQ 常见问题

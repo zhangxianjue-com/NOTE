@@ -24,4 +24,6 @@ title: "阴阳"
 
 :::
 
+![阴阳（水墨风）](/diagrams/shushu/yinyang.svg)
+
 # FAQ 常见问题
