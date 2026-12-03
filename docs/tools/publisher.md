@@ -2,7 +2,7 @@
 title: yushu-project-management
 ---
 
-> 自研的 C++ 发布器（FTXUI TUI + CLI）：一键构建 VitePress 站点并把 dist 产物推送到 gh-pages 分支，main 分支只保留源文件。
+> 自研的 C++ 发布器（FTXUI TUI + CLI）：操作 1 用多选框勾选 构建 / 发布 / 提交代码 三步执行，把 VitePress 站点的 dist 产物推送到 gh-pages 分支，main 分支只保留源文件。
 
 # Markmap 知识体系
 
@@ -10,11 +10,11 @@ title: yushu-project-management
 yushu-project-management/
 ├── 源码/
 │   ├── main.cpp（入口分发 --cli / TUI）
-│   ├── engine.cpp（构建/发布/验证）
+│   ├── engine.cpp（构建/发布/提交/验证）
 │   ├── cli.cpp
 │   └── tui.cpp（FTXUI 终端界面）
 ├── 使用/
-│   ├── TUI 终端界面
+│   ├── TUI 终端界面（操作 1：多选框勾选 构建/发布/提交代码）
 │   └── --cli [build|publish|all|verify|open]
 ├── 构建流程/
 │   ├── npm run docs:build
@@ -24,6 +24,8 @@ yushu-project-management/
 │   ├── write-tree --prefix 把 dist 子树提为根目录树
 │   ├── commit-tree 生成孤儿提交（CGPublish 身份）
 │   └── push <提交>:gh-pages --force（不碰 main/用户 index）
+├── 提交代码/
+│   └── git add -A && git commit -m update（无改动自动跳过，不推送 main）
 └── 验证/
     ├── WinHTTP 200
     └── 对比线上 hashmap.json 判断内容是否最新
@@ -31,10 +33,10 @@ yushu-project-management/
 
 # FAQ 常见问题
 
-1. 一键构建并发布做了哪几步？
+1. 操作 1 的「执行」做了哪几步？
 
    ::: details 查看答案
-   构建（npm run docs:build，产物在 .vitepress/dist）→ 发布（用独立临时 index 把 dist 写成根目录树 → 孤儿提交 → 强推 gh-pages，站点文件位于分支根目录）→ 验证（HTTP GET 返回 200，且对比线上 hashmap.json 与本地产物的页面哈希清单，不一致会警告"线上内容未更新"并提示排查 Pages Source 设置）。
+   按多选框的勾选依次执行，默认三项全选、可只勾其中几项（一项都不勾会拒绝执行），任一步失败即停止：构建（npm run docs:build，产物在 .vitepress/dist）→ 发布（用独立临时 index 把 dist 写成根目录树 → 孤儿提交 → 强推 gh-pages，站点文件位于分支根目录）→ 提交代码（git add -A && git commit -m update）。勾选发布时还会自动验证（HTTP GET 返回 200，且对比线上 hashmap.json 与本地产物的页面哈希清单，不一致会警告"线上内容未更新"并提示排查 Pages Source 设置）。
    :::
 
 2. 为什么不能把 VitePress outDir 直接设为 docs/？
@@ -94,5 +96,11 @@ yushu-project-management/
 11. 怎么重新编译发布器？
 
     ::: details 查看答案
-    改 tools/publisher-cpp/ 源码后：cmake --preset vs2026 → cmake --build build/vs2026 --config Release → 把 exe 复制到 tools/。
+    改 tools/publisher-cpp/ 源码后：cmake --preset vs2026 → cmake --build build/vs2026 --config Release → 把 exe 复制到 tools/（运行中的旧 exe 被锁定，先关闭）。
+    :::
+
+12. 「提交代码」会提交什么？会推送吗？
+
+    ::: details 查看答案
+    对 main 工作区执行 git add -A && git commit -m update：提交所有改动（含新增/删除文件），提交信息固定为 update；工作区没有改动时自动跳过。只提交、不推送——main 的推送由你自己管理（被远端拒绝时先 git pull --rebase 再推）。发布器的 gh-pages 推送是独立孤儿提交，不碰 main 和你的 index/HEAD。
     :::

@@ -32,9 +32,11 @@ std::optional<std::pair<std::string, std::string>> ParseOwnerRepo(
     const std::string& remoteUrl);
 std::string SiteUrl(const std::string& owner, const std::string& repo);
 
-// 构建 / 发布 / 验证（对应原 C# PublishEngine）
+// 构建 / 发布 / 提交 / 验证（对应原 C# PublishEngine）
 bool BuildAsync(const std::string& repoRoot, const LogFn& log);
 bool PublishAsync(const std::string& repoRoot, const LogFn& log);
+// 提交代码：git add -A && git commit -m update；无改动时记日志并视为成功
+bool CommitAsync(const std::string& repoRoot, const LogFn& log);
 std::string VerifyAsync(const std::string& owner, const std::string& repo,
                         const std::string& repoRoot);
 

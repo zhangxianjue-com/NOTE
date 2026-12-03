@@ -5,7 +5,6 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX  // 防 windows.h 的 min/max 宏污染 FTXUI 模板
 #include <windows.h>
-#include <shellapi.h>
 #include <shobjidl.h>
 
 #include <ftxui/component/component.hpp>
@@ -105,7 +104,8 @@ int TuiMain() {
     std::lock_guard<std::mutex> lk(st->mu);
     st->lines.emplace_back("yushu-project-management 已就绪。仓库：" + st->repo, false);
     st->lines.emplace_back(
-        "流程：VitePress 构建 → dist 产物推送到 gh-pages 分支（Pages 部署 gh-pages 根目录）",
+        "流程：勾选 构建 / 发布 / 提交代码 后按「执行」(快捷键 1)；"
+        "发布 = dist 产物推送到 gh-pages 分支（Pages 部署 gh-pages 根目录）",
         false);
     if (!st->siteUrl.empty())
       st->lines.emplace_back("站点地址：" + st->siteUrl, false);
@@ -146,54 +146,38 @@ int TuiMain() {
 
   // ---------- 动作（按钮与快捷键共用） ----------
 
-  auto actionAll = [st, doLog, setDone, runTask] {
-    std::string repo = st->repo;
-    runTask([repo, doLog, setDone, st] {
-      bool ok = BuildAsync(repo, doLog);
-      if (ok) ok = PublishAsync(repo, doLog);
-      if (ok) {
-        auto remote = GetRemoteUrl(repo);
-        auto p = ParseOwnerRepo(remote);
-        if (p) {
-          {
-            std::lock_guard<std::mutex> lk(st->mu);
-            st->siteUrl = SiteUrl(p->first, p->second);
-          }
-          doLog(VerifyAsync(p->first, p->second, repo), false);
-        }
-      }
-      setDone(ok, "发布完成");
-    });
-  };
+  // 操作 1 的三个子步骤（多选框，默认全选）：构建 / 发布 / 提交代码
+  bool optBuild = true, optPublish = true, optCommit = true;
 
-  auto actionBuild = [st, doLog, setDone, runTask] {
-    std::string repo = st->repo;
-    runTask([repo, doLog, setDone] {
-      bool ok = BuildAsync(repo, doLog);
-      setDone(ok, "构建完成");
-    });
-  };
-
-  auto actionPublish = [st, doLog, setDone, runTask] {
-    std::string repo = st->repo;
-    runTask([repo, doLog, setDone] {
-      bool ok = PublishAsync(repo, doLog);
-      setDone(ok, "发布完成");
-    });
-  };
-
-  auto actionOpen = [st, doLog] {
-    std::string url;
-    {
-      std::lock_guard<std::mutex> lk(st->mu);
-      url = st->siteUrl;
-    }
-    if (url.empty()) {
-      doLog("站点地址未知：请先构建/发布一次，或确认仓库有 origin 远端", true);
+  // 操作 1：按勾选依次执行 构建 → 发布 → 提交代码；任一步失败即停止
+  auto actionRun = [st, doLog, setDone, runTask, &optBuild, &optPublish,
+                    &optCommit] {
+    bool doBuild = optBuild, doPublish = optPublish, doCommit = optCommit;
+    if (!doBuild && !doPublish && !doCommit) {
+      doLog("未勾选任何操作：请至少勾选 构建 / 发布 / 提交代码 中的一项", true);
       return;
     }
-    ShellExecuteW(nullptr, L"open", ToWide(url).c_str(), nullptr, nullptr,
-                  SW_SHOWNORMAL);
+    std::string repo = st->repo;
+    runTask([repo, doBuild, doPublish, doCommit, doLog, setDone, st] {
+      bool ok = true;
+      if (ok && doBuild) ok = BuildAsync(repo, doLog);
+      if (ok && doPublish) {
+        ok = PublishAsync(repo, doLog);
+        if (ok) {
+          auto remote = GetRemoteUrl(repo);
+          auto p = ParseOwnerRepo(remote);
+          if (p) {
+            {
+              std::lock_guard<std::mutex> lk(st->mu);
+              st->siteUrl = SiteUrl(p->first, p->second);
+            }
+            doLog(VerifyAsync(p->first, p->second, repo), false);
+          }
+        }
+      }
+      if (ok && doCommit) ok = CommitAsync(repo, doLog);
+      setDone(ok, "执行完成");
+    });
   };
 
   auto actionClear = [st, holder] {
@@ -218,10 +202,11 @@ int TuiMain() {
 
   auto inputRepo = Input(&st->repo, "仓库目录");
   auto btnBrowse = Button(" b 浏览… ", actionBrowse);
-  auto btnAll = Button(" 1 一键构建并发布 ", actionAll);
-  auto btnBuild = Button(" 2 构建站点 ", actionBuild);
-  auto btnPublish = Button(" 3 发布到 GitHub Pages ", actionPublish);
-  auto btnOpen = Button(" 4 打开站点 ", actionOpen);
+  auto btnRun = Button(" 1 执行 ", actionRun);
+  // 操作 1 的子步骤多选框：勾选哪些就依次跑哪些（空格/回车切换）
+  auto chkBuild = Checkbox(" 构建 ", &optBuild);
+  auto chkPublish = Checkbox(" 发布 ", &optPublish);
+  auto chkCommit = Checkbox(" 提交代码 (update) ", &optCommit);
   auto btnClear = Button(" c 清空日志 ", actionClear);
   auto btnQuit = Button(" q 退出 ", actionQuit);
 
@@ -250,7 +235,8 @@ int TuiMain() {
   });
 
   auto repoRow = Container::Horizontal({inputRepo, btnBrowse});
-  auto row1 = Container::Horizontal({btnAll, btnBuild, btnPublish, btnOpen});
+  // 操作 1：执行按钮 + 三项子步骤多选框
+  auto row1 = Container::Horizontal({btnRun, chkBuild, chkPublish, chkCommit});
   auto row2 = Container::Horizontal({btnClear, btnQuit});
   auto main = Container::Vertical({repoRow, row1, row2, logView});
 
@@ -287,10 +273,12 @@ int TuiMain() {
         header,
         window(text(" 仓库 "),
                hbox({inputRepo->Render() | flex, btnBrowse->Render()})),
-        hbox({btnAll->Render(), btnBuild->Render(), btnPublish->Render(),
-              btnOpen->Render()}),
+        hbox({btnRun->Render(), separator(),
+              text(" 勾选要执行的步骤：") | dim, chkBuild->Render(),
+              chkPublish->Render(), chkCommit->Render()}),
         hbox({btnClear->Render(), btnQuit->Render(), filler(),
-              text("Tab 切换 · 1-4 快捷操作 · b 浏览 · c 清空 · q 退出") | dim}),
+              text("Tab 切换 · 1 执行 · 空格勾选 · b 浏览 · c 清空 · q 退出") |
+                  dim}),
         window(text(" 日志 "), logView->Render()) | flex,
         hbox({statusEl, filler(),
               text(busy ? "任务进行中，请稍候…" : "就绪，等待操作") | dim}),
@@ -307,10 +295,7 @@ int TuiMain() {
     // 输入框聚焦时不拦截字符，避免快捷操作干扰输入
     if (inputRepo->Focused()) return false;
     if (c == "q" || c == "Q") { actionQuit(); return true; }
-    if (c == "1") { actionAll(); return true; }
-    if (c == "2") { actionBuild(); return true; }
-    if (c == "3") { actionPublish(); return true; }
-    if (c == "4") { actionOpen(); return true; }
+    if (c == "1") { actionRun(); return true; }
     if (c == "b" || c == "B") { actionBrowse(); return true; }
     if (c == "c" || c == "C") { actionClear(); return true; }
     return false;
@@ -332,7 +317,7 @@ int TuiMain() {
 
   // 焦点默认放在主操作按钮上（树组装完成后设置才生效），避免误触输入框；
   // 输入框聚焦时快捷键自动让位（见 CatchEvent）
-  row1->SetActiveChild(btnAll);
+  row1->SetActiveChild(btnRun);
   main->SetActiveChild(row1);
 
   holder->screen.Loop(component);

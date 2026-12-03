@@ -12,7 +12,7 @@
 
 笔记站点由 [VitePress](https://vitepress.dev) 构建并部署到 GitHub Pages（公开仓库）：
 
-➡️ **https://zhangxianjue-com.github.io/CG/**
+➡️ **https://zhangxianjue-com.github.io/NOTE/**
 
 笔记页面直接以 Markdown 维护在 `docs/notes/`，配图为 SVG。
 
@@ -26,31 +26,32 @@
 | 3 | GPU 实时渲染 | [learnopengl.com](https://learnopengl.com/) |
 | 4 | 引擎整合与进阶 | — |
 
-详细进度看板见 [站点路线图页](https://zhangxianjue-com.github.io/CG/notes/roadmap.html)。
+详细进度看板见 [站点路线图页](https://zhangxianjue-com.github.io/NOTE/notes/roadmap.html)。
 
 ## 发布笔记站点
 
-站点的构建与发布由终端小工具一键完成：**`tools/yushu-project-management.exe`**（源码在 `tools/publisher-cpp/`，C++20 + FTXUI，VS2022 编译）。
+站点的构建与发布由终端小工具完成：**`tools/yushu-project-management.exe`**（源码在 `tools/publisher-cpp/`，C++20 + FTXUI，CMake + VS 2026 编译）。
 
 流程：
 
 1. 维护 `docs/` 里的站点内容：页面在 `docs/notes/`（Markdown），配图 SVG 在 `docs/public/diagrams/`
-2. 双击 `tools/yushu-project-management.exe` → 点「一键构建并发布」
-   - VitePress 构建，`docs/scripts/publish-site.mjs` 把产物铺到 `docs/` 根目录
-   - 提交 docs/ 并推送（GitHub Pages 直接部署 main 分支的 `docs/` 文件夹，约 1 分钟生效）
+2. 双击 `tools/yushu-project-management.exe`，在操作 1 的**多选框**里勾选要执行的步骤（构建 / 发布 / 提交代码，默认全选），点「执行」（快捷键 `1`）
+   - 构建：`npm run docs:build` 输出到 `docs/.vitepress/dist`，`publish-site.mjs` 确保 `dist/.nojekyll` 存在
+   - 发布：把 dist 产物推送到 `gh-pages` 分支根目录（独立临时 index + 孤儿提交强推，不碰 main），GitHub Pages 约 1 分钟自动部署（Source 需设为 gh-pages 分支根目录）
+   - 提交代码：`git add -A && git commit -m update`（只提交，main 的推送自行管理）
 
 也可以命令行使用：`yushu-project-management.exe --cli all`（或 `build` / `publish` / `open` 单步）。
 
 ## 目录结构
 
 ```
-CG/
-├── docs/                    # VitePress 笔记站点（GitHub Pages 直接部署此目录）
-│   ├── index.md             # 站点首页（构建后生成 index.html、assets/ 等产物，勿手改产物）
-│   ├── notes/               # 笔记页面（.md 源 + 构建出的 .html）
+NOTE/
+├── docs/                    # VitePress 笔记站点源文件（构建产物推送到 gh-pages 分支）
+│   ├── index.md             # 站点首页（源文件；产物在 .vitepress/dist，勿手改产物）
+│   ├── notes/               # 笔记页面（Markdown 源）
 │   ├── public/              # SVG 配图
-│   ├── .vitepress/          # 站点配置 / 主题
-│   └── scripts/             # publish-site.mjs（产物铺到 docs/）
+│   ├── .vitepress/          # 站点配置 / 主题（dist/ 为构建中间产物）
+│   └── scripts/             # publish-site.mjs（构建后确保 dist/.nojekyll）
 ├── tools/                   # yushu-project-management.exe（源码 publisher-cpp/）
 ├── prompt/                  # Claude Code 提示词
 ├── engine/                  # 渲染引擎库（静态库 cg），从 demo 共享代码中生长

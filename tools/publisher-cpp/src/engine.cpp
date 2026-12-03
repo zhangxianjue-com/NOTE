@@ -428,6 +428,31 @@ bool PublishAsync(const std::string& repoRoot, const LogFn& log) {
   return false;
 }
 
+// ---------- 提交代码 ----------
+
+// main 工作区的源码提交（用户要求：提交信息固定为 update）。
+// 与发布器的孤儿提交互不相干：发布只推 gh-pages，这里只动用户自己的 HEAD/index。
+bool CommitAsync(const std::string& repoRoot, const LogFn& log) {
+  std::string root = NormalizeDrive(repoRoot);
+  // 先看空不空：没有改动时 git commit 会返回 1，这里按“跳过”处理
+  std::string changes = CaptureCmd(root, "git status --porcelain");
+  if (changes.empty()) {
+    if (log) log("工作区无改动，跳过提交", false);
+    return true;
+  }
+  if (log) log("→ 提交代码（git add -A && git commit -m update）", false);
+  if (!RunCmd(root, "git add -A", log)) {
+    if (log) log("git add 失败", true);
+    return false;
+  }
+  if (!RunCmd(root, "git commit -m update", log)) {
+    if (log) log("git commit 失败", true);
+    return false;
+  }
+  if (log) log("✓ 代码已提交（commit: update）", false);
+  return true;
+}
+
 // ---------- 验证 ----------
 
 // WinHTTP GET：返回状态码与响应体（最多 maxBody 字节）
