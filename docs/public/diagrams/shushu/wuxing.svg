@@ -81,17 +81,10 @@
     <text x="650" y="362" font-family="KaiTi, STKaiti, SimSun, serif" font-size="26" fill="#f7f2e4">行</text>
   </g>
 
-  <!-- 图例 -->
-  <text x="30" y="356" font-family="KaiTi, STKaiti, SimSun, serif" font-size="15" fill="#5c564a">外圈：相生（顺时针 木→火→土→金→水→木）</text>
-  <text x="30" y="380" font-family="KaiTi, STKaiti, SimSun, serif" font-size="15" fill="#5c564a">内线：相克（木克土 · 土克水 · 水克火 · 火克金 · 金克木）</text>
-
   <!-- 墨点 -->
   <g fill="#141414" filter="url(#ink)">
     <circle cx="318" cy="404" r="3.5" opacity="0.6"/>
     <circle cx="300" cy="392" r="2" opacity="0.4"/>
     <circle cx="520" cy="120" r="2.5" opacity="0.45"/>
   </g>
-
-  <!-- 底部注记 -->
-  <text x="30" y="420" font-family="KaiTi, STKaiti, SimSun, serif" font-size="14" fill="#8a8577">水墨风格样品 · 五行相生相克</text>
 </svg>
