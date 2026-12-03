@@ -8,12 +8,6 @@
         <feFuncA type="linear" slope="0.06"/>
       </feComponentTransfer>
     </filter>
-    <!-- 墨迹毛边 -->
-    <filter id="ink" x="-8%" y="-8%" width="116%" height="116%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/>
-      <feGaussianBlur stdDeviation="0.5"/>
-    </filter>
     <!-- 淡墨晕染 -->
     <filter id="ink-wash" x="-10%" y="-10%" width="120%" height="120%">
       <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="5" result="noise"/>
@@ -37,7 +31,7 @@
   </g>
 
   <!-- 内圈相克（五角星连线） -->
-  <g stroke="#141414" stroke-width="2.5" opacity="0.32" filter="url(#ink)" fill="none">
+  <g stroke="#141414" stroke-width="2.5" opacity="0.32" fill="none">
     <line x1="342" y1="148" x2="400" y2="325"/>
     <line x1="380" y1="340" x2="229" y2="230"/>
     <line x1="237" y1="207" x2="423" y2="207"/>
@@ -46,7 +40,7 @@
   </g>
 
   <!-- 外圈相生（顺时针弧线箭头） -->
-  <g stroke="#141414" stroke-width="3.5" opacity="0.75" fill="none" filter="url(#ink)" stroke-linecap="round">
+  <g stroke="#141414" stroke-width="3.5" opacity="0.75" fill="none" stroke-linecap="round">
     <path d="M 359 85 A 168 168 0 0 1 478 171" marker-end="url(#ink-arrow)"/>
     <path d="M 496 227 A 168 168 0 0 1 451 367" marker-end="url(#ink-arrow)"/>
     <path d="M 404 401 A 168 168 0 0 1 256 401" marker-end="url(#ink-arrow)"/>
@@ -55,7 +49,7 @@
   </g>
 
   <!-- 五行节点：木 火 土 金 水 -->
-  <g filter="url(#ink)">
+  <g>
     <circle cx="330" cy="110" r="36" fill="#f7f2e4" stroke="#141414" stroke-width="5"/>
     <circle cx="463" cy="207" r="36" fill="#f7f2e4" stroke="#141414" stroke-width="5"/>
     <circle cx="412" cy="363" r="36" fill="#f7f2e4" stroke="#141414" stroke-width="5"/>
@@ -71,18 +65,11 @@
   </g>
 
   <!-- 书法标题（竖排） -->
-  <text x="636" y="168" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414" filter="url(#ink)">五</text>
-  <text x="636" y="258" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414" filter="url(#ink)">行</text>
-
-  <!-- 印章 -->
-  <g transform="rotate(-2 640 352)">
-    <rect x="606" y="318" width="68" height="68" rx="4" fill="#b8442f" filter="url(#ink)"/>
-    <text x="622" y="362" font-family="KaiTi, STKaiti, SimSun, serif" font-size="26" fill="#f7f2e4">五</text>
-    <text x="650" y="362" font-family="KaiTi, STKaiti, SimSun, serif" font-size="26" fill="#f7f2e4">行</text>
-  </g>
+  <text x="636" y="168" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414">五</text>
+  <text x="636" y="258" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414">行</text>
 
   <!-- 墨点 -->
-  <g fill="#141414" filter="url(#ink)">
+  <g fill="#141414">
     <circle cx="318" cy="404" r="3.5" opacity="0.6"/>
     <circle cx="300" cy="392" r="2" opacity="0.4"/>
     <circle cx="520" cy="120" r="2.5" opacity="0.45"/>

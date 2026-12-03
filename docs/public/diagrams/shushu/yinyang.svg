@@ -8,12 +8,6 @@
         <feFuncA type="linear" slope="0.06"/>
       </feComponentTransfer>
     </filter>
-    <!-- 墨迹毛边 -->
-    <filter id="ink" x="-8%" y="-8%" width="116%" height="116%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/>
-      <feGaussianBlur stdDeviation="0.5"/>
-    </filter>
     <!-- 淡墨晕染 -->
     <filter id="ink-wash" x="-10%" y="-10%" width="120%" height="120%">
       <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="5" result="noise"/>
@@ -33,7 +27,7 @@
   </g>
 
   <!-- 太极图 -->
-  <g filter="url(#ink)">
+  <g>
     <circle cx="300" cy="220" r="134" fill="none" stroke="#141414" stroke-width="5" opacity="0.85"/>
     <path d="M 300 86
              A 134 134 0 0 1 300 354
@@ -46,7 +40,7 @@
   </g>
 
   <!-- 墨点飞溅 -->
-  <g fill="#141414" filter="url(#ink)">
+  <g fill="#141414">
     <circle cx="455" cy="330" r="4" opacity="0.65"/>
     <circle cx="472" cy="348" r="2.2" opacity="0.45"/>
     <circle cx="138" cy="128" r="3" opacity="0.55"/>
@@ -54,13 +48,7 @@
   </g>
 
   <!-- 书法标题（竖排） -->
-  <text x="636" y="168" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414" filter="url(#ink)">阴</text>
-  <text x="636" y="258" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414" filter="url(#ink)">阳</text>
+  <text x="636" y="168" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414">阴</text>
+  <text x="636" y="258" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414">阳</text>
 
-  <!-- 朱印 -->
-  <g transform="rotate(-2 640 352)">
-    <rect x="606" y="318" width="68" height="68" rx="4" fill="#b8442f" filter="url(#ink)"/>
-    <text x="622" y="362" font-family="KaiTi, STKaiti, SimSun, serif" font-size="26" fill="#f7f2e4">阴</text>
-    <text x="650" y="362" font-family="KaiTi, STKaiti, SimSun, serif" font-size="26" fill="#f7f2e4">阳</text>
-  </g>
 </svg>

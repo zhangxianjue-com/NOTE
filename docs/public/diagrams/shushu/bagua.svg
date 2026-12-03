@@ -8,12 +8,6 @@
         <feFuncA type="linear" slope="0.06"/>
       </feComponentTransfer>
     </filter>
-    <!-- 墨迹毛边 -->
-    <filter id="ink" x="-8%" y="-8%" width="116%" height="116%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/>
-      <feGaussianBlur stdDeviation="0.5"/>
-    </filter>
     <!-- 淡墨晕染 -->
     <filter id="ink-wash" x="-10%" y="-10%" width="120%" height="120%">
       <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="5" result="noise"/>
@@ -33,7 +27,7 @@
   </g>
 
   <!-- 中央太极 -->
-  <g filter="url(#ink)">
+  <g>
     <circle cx="300" cy="220" r="40" fill="none" stroke="#141414" stroke-width="3.5" opacity="0.85"/>
     <path d="M 300 180
              A 40 40 0 0 1 300 260
@@ -46,7 +40,7 @@
   </g>
 
   <!-- 先天八卦：乾上、兑左上、离左、震左下、坤下、艮右下、坎右、巽右上 -->
-  <g fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round" filter="url(#ink)" opacity="0.9">
+  <g fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round" opacity="0.9">
     <!-- 乾 ☰ 上 -->
     <g transform="translate(300 82)">
       <line x1="-27" y1="12" x2="27" y2="12"/>
@@ -110,20 +104,14 @@
   </g>
 
   <!-- 墨点飞溅 -->
-  <g fill="#141414" filter="url(#ink)">
+  <g fill="#141414">
     <circle cx="150" cy="330" r="3.2" opacity="0.5"/>
     <circle cx="136" cy="346" r="1.8" opacity="0.35"/>
     <circle cx="470" cy="100" r="2.8" opacity="0.45"/>
   </g>
 
   <!-- 书法标题（竖排） -->
-  <text x="636" y="168" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414" filter="url(#ink)">八</text>
-  <text x="636" y="258" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414" filter="url(#ink)">卦</text>
+  <text x="636" y="168" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414">八</text>
+  <text x="636" y="258" font-family="KaiTi, STKaiti, SimSun, serif" font-size="76" font-weight="700" fill="#141414">卦</text>
 
-  <!-- 朱印 -->
-  <g transform="rotate(-2 640 352)">
-    <rect x="606" y="318" width="68" height="68" rx="4" fill="#b8442f" filter="url(#ink)"/>
-    <text x="622" y="362" font-family="KaiTi, STKaiti, SimSun, serif" font-size="26" fill="#f7f2e4">八</text>
-    <text x="650" y="362" font-family="KaiTi, STKaiti, SimSun, serif" font-size="26" fill="#f7f2e4">卦</text>
-  </g>
 </svg>
