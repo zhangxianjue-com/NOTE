@@ -27,7 +27,7 @@ export default defineConfig({
         },
         {
           text: "n8n",
-          items: [{ text: "n8n 入门", link: "/ai/n8n/" }],
+          items: [{ text: "n8n 自动化流水线", link: "/ai/n8n/" }],
         },
       ],
       "/shushu/": [
