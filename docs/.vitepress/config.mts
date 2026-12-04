@@ -1,22 +1,23 @@
 import { defineConfig } from "vitepress";
-import { treePlugin } from "./tree-container";
+import { treePlugin, faqPlugin } from "markdown-it-tree";
 
 export default defineConfig({
   base: "/NOTE/",
   lang: "zh-CN",
-  title: "CG · 图形学学习笔记",
+  title: "NOTE",
   description: "从零学习计算机图形学：路线图、笔记与渲染引擎",
   markdown: {
     math: true,
     config: (md) => {
       md.use(treePlugin);
+      md.use(faqPlugin);
     },
   },
   themeConfig: {
     nav: [
-      { text: "图形学", link: "/" },
-      { text: "人工智能", link: "/ai/" },
-      { text: "术数", link: "/shushu/" },
+      { text: "Computer Graphics", link: "/" },
+      { text: "Artificial intelligence", link: "/ai/" },
+      { text: "Divination", link: "/shushu/" },
     ],
     // 按路径前缀区分侧边栏：/ai/ 用 AI 侧边栏，其余（图形学笔记/工具）用默认侧边栏
     sidebar: {
@@ -51,7 +52,7 @@ export default defineConfig({
           text: "基础知识",
           items: [
             {
-              text: "图形学理论",
+              text: "理论基础",
               items: [{ text: "数学基础", link: "/notes/001-theory/math" }],
             },
             {

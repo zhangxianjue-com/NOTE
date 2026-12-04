@@ -1,6 +1,9 @@
 import DefaultTheme from 'vitepress/theme'
+import 'markdown-it-tree/style.css'
+import 'markdown-it-tree/vitepress.css'
 import './style.css'
 import PasswordGate from './components/PasswordGate.vue'
+import { setupFaqModal, closeFaqModal } from 'markdown-it-tree/client'
 
 const AUTH_KEY = 'shushu-auth'
 
@@ -25,6 +28,8 @@ export default {
 
     // 直接访问 /shushu/ 子页面（未解锁）→ 回入口页输密码
     if (typeof window !== 'undefined') {
+      setupFaqModal({ contentClass: 'vp-doc' })
+
       const path = window.location.pathname
       if (isShushu(path) && !isShushuEntry(path) && !authed()) {
         window.location.replace(path.replace(/\/shushu\/.*$/, '/shushu/'))
@@ -37,6 +42,15 @@ export default {
           return false
         }
         return true
+      }
+
+      // FAQ 弹窗在路由切换时关闭（保留已有钩子）
+      const previousAfterRouteChanged = router.onAfterRouteChanged
+      router.onAfterRouteChanged = (...args) => {
+        closeFaqModal()
+        if (typeof previousAfterRouteChanged === 'function') {
+          previousAfterRouteChanged(...args)
+        }
       }
     }
   },
