@@ -1,12 +1,16 @@
 import DefaultTheme from 'vitepress/theme'
 import 'markdown-it-tree/style.css'
 import 'markdown-it-tree/vitepress.css'
+import '@yushukeji/markdown-it-markmap/style.css'
 import './style.css'
 import { setupFaqModal, closeFaqModal } from 'markdown-it-tree/client'
+import RoadmapGitGraph from './components/RoadmapGitGraph.vue'
 
 export default {
   extends: DefaultTheme,
-  enhanceApp({ router }) {
+  enhanceApp({ app, router }) {
+    app.component('RoadmapGitGraph', RoadmapGitGraph)
+
     if (typeof window !== 'undefined') {
       setupFaqModal({ contentClass: 'vp-doc' })
 
