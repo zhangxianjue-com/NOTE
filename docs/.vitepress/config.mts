@@ -17,33 +17,22 @@ export default defineConfig({
     nav: [
       { text: "Computer Graphics", link: "/" },
       { text: "Artificial intelligence", link: "/ai/" },
-      { text: "Divination", link: "/shushu/" },
+      { text: "unreal engine", link: "/ue/" },
     ],
     // 按路径前缀区分侧边栏：/ai/ 用 AI 侧边栏，其余（图形学笔记/工具）用默认侧边栏
     sidebar: {
-      "/ai/": [
+      "/ue/": [
         {
-          text: "人工智能",
-          items: [{ text: "AI 学习笔记", link: "/ai/" }],
+          text: "虚幻引擎",
+          items: [{ text: "虚幻引擎", link: "/ue/" }],
         },
         {
-          text: "n8n",
-          items: [{ text: "n8n 自动化流水线", link: "/ai/n8n/" }],
-        },
-      ],
-      "/shushu/": [
-        {
-          text: "术数",
-          items: [{ text: "术数笔记", link: "/shushu/" }],
-        },
-        {
-          text: "基础知识",
+          text: "材质系统",
           items: [
-            { text: "阴阳", link: "/shushu/basics/yinyang" },
-            { text: "五行", link: "/shushu/basics/wuxing" },
-            { text: "天干地支", link: "/shushu/basics/tiangan-dizhi" },
-            { text: "六爻", link: "/shushu/basics/liuyao" },
-            { text: "八卦", link: "/shushu/basics/bagua" },
+            {
+              text: "Legacy Material System 传统材质系统",
+              link: "/ue/material-system/legacy-material-system",
+            },
           ],
         },
       ],

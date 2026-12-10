@@ -83,7 +83,7 @@ build/Release/vscode-glm.exe
       2. 统一视觉：白底；圆角矩形面板——普通 `#f8f9fa` 底 + `#dee2e6` 边，强调面板 `#e7f5ff` 底 + `#1971c2` 边；标题 20px 加粗 `#343a40`；正文 14px `#495057`；注释 13px `#868e96`；中文 `Segoe UI, Microsoft YaHei, Helvetica, sans-serif`，代码 `Consolas, monospace`；快捷键用圆角胶囊徽章（浅蓝/浅黄底）
       3. 宽度约 720，多步流程用箭头串联的卡片布局
       4. 绘制前尽量搜索网上真实界面图（官方文档/截图）作参照，元素名称、布局与真实 UI 一致，不要凭空乱画
-    - **术数（`docs/shushu/`）、人工智能（`docs/ai/`）**：**漫画风**，参考样品 `docs/public/diagrams/00-style-test/vector-comic.svg`：
+    - **人工智能（`docs/ai/`）**：**漫画风**，参考样品 `docs/public/diagrams/00-style-test/vector-comic.svg`：
       1. 暖白底 `#fffdf7` + 黑色粗分镜框（`#1a1a1a`，5px）
       2. 手绘抖动滤镜：`feTurbulence`（fractalNoise，baseFrequency≈0.025）+ `feDisplacementMap`（scale≈2.4），应用于线条/图形组
       3. 粗描边（3.5~7px，`stroke-linecap="round"`）；漫画粗箭头用带缺口的 marker（红底黑边）
