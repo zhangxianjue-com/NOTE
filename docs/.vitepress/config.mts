@@ -14,74 +14,41 @@ export default defineConfig({
     },
   },
   themeConfig: {
-    nav: [
-      { text: "Computer Graphics", link: "/" },
-      { text: "Artificial intelligence", link: "/ai/" },
-      { text: "unreal engine", link: "/ue/" },
-    ],
-    // 按路径前缀区分侧边栏：/ai/ 用 AI 侧边栏，其余（图形学笔记/工具）用默认侧边栏
+    nav: [{ text: "Computer Graphics", link: "/" }],
     sidebar: {
-      "/ue/": [
-        {
-          text: "虚幻引擎",
-          items: [{ text: "虚幻引擎", link: "/ue/" }],
-        },
-        {
-          text: "材质系统",
-          items: [
-            {
-              text: "Legacy Material System 传统材质系统",
-              link: "/ue/material-system/legacy-material-system",
-            },
-          ],
-        },
-      ],
       "/": [
         {
-          text: "基础知识",
+          text: "CPP",
           items: [
             {
-              text: "理论基础",
-              items: [{ text: "数学基础", link: "/notes/001-theory/math" }],
+              text: "Code Editor",
+              link: "/notes/cpp/code-editor",
             },
+            { text: "Compiler", link: "/notes/cpp/compiler" },
             {
-              text: "CPP 编程语言",
+              text: "Grammar",
               items: [
-                {
-                  text: "代码编辑器",
-                  items: [
-                    { text: "Visual Studio 编辑器", link: "/notes/002-cpp/editor/visual-studio" },
-                    { text: "VS Code 编辑器", link: "/notes/002-cpp/editor/vs-code" },
-                  ],
-                },
-                {
-                  text: "编码",
-                  items: [
-                    { text: "编译器", link: "/notes/002-cpp/coding/compiler" },
-                    { text: "数据类型", link: "/notes/002-cpp/coding/data-types" },
-                    { text: "语句", link: "/notes/002-cpp/coding/statement" },
-                    { text: "面向对象编程", link: "/notes/002-cpp/coding/oop" },
-                    { text: "模块化编程", link: "/notes/002-cpp/coding/module" },
-                  ],
-                },
-                {
-                  text: "项目构建",
-                  items: [
-                    { text: "CMake 构建工具", link: "/notes/002-cpp/build/cmake" },
-                    { text: "vcpkg 依赖库管理工具", link: "/notes/002-cpp/build/vcpkg" },
-                  ],
-                },
-                {
-                  text: "第三方库（协同合作）",
-                  items: [{ text: "GLM 数学库", link: "/notes/002-cpp/library/glm" }],
-                },
+                { text: "Data", link: "/notes/cpp/data" },
+                { text: "Logic", link: "/notes/cpp/logic" },
+                { text: "OOP", link: "/notes/002-cpp/coding/oop" },
+                { text: "Module", link: "/notes/002-cpp/coding/module" },
               ],
             },
+            { text: "CMake", link: "/notes/002-cpp/build/cmake" },
+            // {
+            //   text: "项目构建",
+            //   items: [
+            //     { text: "vcpkg 依赖库管理工具", link: "/notes/002-cpp/build/vcpkg" },
+            //   ],
+            // },
           ],
         },
         {
-          text: "工具",
-          items: [{ text: "yushu-project-management", link: "/tools/publisher" }],
+          text: "Math",
+          items: [
+            { text: "Basic", link: "/notes/math/" },
+            { text: "GLM", link: "/notes/math/glm" },
+          ],
         },
       ],
     },

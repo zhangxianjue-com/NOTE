@@ -1,31 +1,85 @@
----
-title: "VS Code 编辑器"
----
-
-> VS Code 是轻量级的代码编辑器，自己组装插件，从而，支持各种开发环境。
-
 # Markmap 知识体系
 
 ::: tree color index
 
-- VS Code（轻量代码编辑器）
-  - 安装
-    - 下载地址: https://code.visualstudio.com/
-    - 安装插件
-  - 配置文件
-    - tasks.json 任务配置文件（把终端命令注册成 VS Code 任务）
-    - launch.json 调试配置文件
-  - 配置开发环境
-    - C++ 开发环境
+- Code Editor 代码编辑器
+  - Visual Studio Editor 集成代码编辑器
+    - 安装 `Visual Studio Installer` 集成开发环境下载工具
+    - 配置 C++ 桌面开发环境
+  - VS Code 轻量代码编辑器
+    - Visual Studio Editor 与 VS Code 之间的区别？
+    - 安装 VS Code 编辑器
+    - 安装 VS Code 插件
+    - 配置 C++ 开发环境(MSVC 编译器)
 - END
 
 :::
 
 # FAQ 常见问题
 
-## 安装 VS Code
+## Visual Studio Editor 集成代码编辑器
 
-1. 如何安装 VS Code 编辑器？
+1. 如何安装 `Visual Studio Installer` 集成开发环境下载工具？
+
+   ::: details 查看答案
+   官方下载页：https://visualstudio.microsoft.com/zh-hans/downloads/，个人/学习用免费的 **Community** 版即可。
+   1. 打开下载页 → 在「下载 Visual Studio」下选 Community
+   2. 运行安装器 vs_Community.exe
+   3. 勾选工作负载「使用 C++ 的桌面开发」→ 安装
+
+   :::
+
+2. 如何配置 C++ 桌面开发环境？
+
+   ::: details 查看答案
+   从零到跑出第一个 `.exe` 共五步：**安装环境 → 创建项目 → 编写代码 → 运行代码 → 输出 .exe**。
+   1. **① 安装环境**：运行 VS Installer，勾选工作负载「使用 C++ 的桌面开发」，右侧「安装详细信息」默认带 MSVC 工具集、Windows SDK、CMake 工具，点「安装」。安装位置默认 C 盘即可（磁盘紧张可改「安装位置」，但 Installer 本体、.NET SDK、部分 SDK/运行时仍固定在 C 盘）。
+
+      ![VS Installer 勾选工作负载](/diagrams/002-cpp/vs-install.svg)
+
+   2. **② 创建项目**：打开 VS →「创建新项目」→ 模板选「控制台应用」→ 填项目名称与位置 →「创建」，得到 `main.cpp` 与解决方案 `.sln`（以后双击 .sln 即可重新打开项目）。
+
+      ![创建控制台应用项目](/diagrams/002-cpp/vs-new-project.svg)
+
+   3. **③ 编写代码**：在 `main.cpp` 里写第一个程序，`std::cout` 会把内容打印到控制台窗口。
+
+      ![编写 main.cpp](/diagrams/002-cpp/vs-write-code.svg)
+
+   4. **④ 运行代码**：`Ctrl+F5`「开始执行（不调试）」，控制台窗口看到打印输出。
+
+      ![运行代码，控制台看打印输出](/diagrams/002-cpp/vs-run.svg)
+
+   5. **⑤ 输出 .exe**：菜单「生成 → 生成解决方案」（Ctrl+Shift+B），产物在 `项目名\x64\Debug\项目名.exe`，双击即可运行。窗口一闪而过的话，用 Ctrl+F5「开始执行（不调试）」。
+
+      ![生成 exe 并运行](/diagrams/002-cpp/vs-build-exe.svg)
+
+   :::
+
+## VS Code 轻量代码编辑器
+
+> VS Code 是轻量级的代码编辑器，自己组装插件，从而，支持各种开发环境。
+
+1. Visual Studio Editor 与 VS Code 之间的区别？
+
+   ::: details 查看答案
+   区别在「集成度」：IDE 把编辑、调试、构建、工程管理做成一个整体，开箱即用；代码编辑器只负责"编辑"，其余能力靠插件拼装。
+
+   | 维度 | IDE（Visual Studio、CLion）          | 代码编辑器（VS Code）       |
+   | ---- | ------------------------------------ | --------------------------- |
+   | 定位 | 一站式开发环境                       | 轻量编辑器 + 插件生态       |
+   | 调试 | 内置调试器，断点/单步/看内存开箱即用 | 靠扩展实现（如 C/C++ 扩展） |
+   | 构建 | 内置工程系统（MSBuild / CMake 集成） | 靠插件 + 外部工具链         |
+   | 体量 | 重（几 GB 起）                       | 轻（几百 MB）               |
+   | 适用 | Windows 平台主力 C++/C# 开发         | 跨平台、多语言、远程/嵌入式 |
+
+   补充：
+   1. VS Code 装 C/C++ 扩展 + CMake 扩展后，同样能调 MSVC 编译、断点调试，体验接近 IDE，所以两者能力边界越来越模糊
+   2. 真正的区别是「默认集成 vs 按需拼装」：IDE 拿到手就能干活，编辑器要自己搭；代价是 IDE 重、编辑器轻
+   3. 两者编辑器窗口本质是同一套技术（VS 2022 起与 VS Code 共享编辑器内核），所以长得像、补全行为像
+
+   :::
+
+2. 如何安装 VS Code 编辑器？
 
    ::: details 查看答案
    1. **① 下载**：官网 https://code.visualstudio.com/ 下载 Windows 版安装包。
@@ -37,7 +91,7 @@ title: "VS Code 编辑器"
 
    :::
 
-2. 如何安装 VS Code 插件？
+3. 如何安装 VS Code 插件？
 
    ::: details 查看答案
    插件（扩展 Extension）是 VS Code 的能力来源——编辑器本体只带基础编辑，中文界面、C/C++ 支持、主题等都靠插件拼装（这也是它「轻量」的原因）。
@@ -50,84 +104,7 @@ title: "VS Code 编辑器"
 
    :::
 
-## 配置文件
-
-1. 如何配置 tasks.json（任务配置文件）？
-
-   ::: details 查看答案
-   `tasks.json` 是**任务配置文件**：把要在终端里敲的命令（如 `cl /EHsc main.cpp`）注册成 VS Code 任务，之后按 `Ctrl+Shift+B` 一键编译。文件放在项目根目录的 `.vscode/tasks.json`（工作区级，随项目一起保存）。
-   1. **① 创建文件**：项目根目录新建 `.vscode` 文件夹 → 里面新建 `tasks.json`；
-
-   2. **② 写入配置**（用 cl 编译 main.cpp 的最小示例）：
-
-      ```json
-      {
-        "version": "2.0.0",
-        "tasks": [
-          {
-            "label": "编译 main.cpp",
-            "type": "shell",
-            "command": "cl",
-            "args": ["/EHsc", "main.cpp"],
-            "group": { "kind": "build", "isDefault": true },
-            "problemMatcher": "$msCompile"
-          }
-        ]
-      }
-      ```
-
-      - `label`：任务名——launch.json 的 `preLaunchTask` 靠它引用本任务
-      - `type: "shell"`：经 shell 执行命令（能正常继承系统环境变量）
-      - `command` / `args`：实际执行的命令与参数，等价于终端里敲 `cl /EHsc main.cpp`
-      - `group`：`kind: "build"` + `isDefault: true` 声明为默认构建任务，绑定 `Ctrl+Shift+B`
-      - `problemMatcher: "$msCompile"`：解析 MSVC 编译输出，把错误/警告列到「问题」面板，双击错误跳到源码对应行
-
-   3. **③ 使用任务**：按 `Ctrl+Shift+B` 直接编译；或在终端面板运行 Terminal → Run Task → 选「编译 main.cpp」。以后改完代码按一次快捷键就重新生成 `main.exe`，不用再手敲命令。
-
-   ⚠️ `cl` 需要 MSVC 环境——按下方「如何配置 C++ 开发环境？」第 ② 步配置终端 profile 后，正常启动 VS Code 也能直接使用 `cl`。
-   :::
-
-2. 如何配置 launch.json（调试配置文件）？
-
-   ::: details 查看答案
-   `launch.json` 是**调试配置文件**：定义按 `F5` 时用哪个调试器、启动哪个程序、传什么参数。配合 tasks.json 的 `preLaunchTask`，实现「F5 → 自动编译 → 启动调试」的闭环。
-   1. **① 前置准备**：装好 C/C++ 扩展（ms-vscode.cpptools，提供 MSVC 调试器 `cppvsdbg`）；tasks.json 中已有编译任务「编译 main.cpp」。
-
-   2. **② 创建文件**：按 `Ctrl+Shift+D` 打开 Run and Debug 面板 → 点「create a launch.json file」→ 选「C++ (Windows)」，会在 `.vscode/launch.json` 生成模板；也可手动新建该文件。
-
-   3. **③ 写入配置**：
-
-      ```json
-      {
-        "version": "0.2.0",
-        "configurations": [
-          {
-            "name": "调试 main.exe（MSVC）",
-            "type": "cppvsdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/main.exe",
-            "args": [],
-            "cwd": "${workspaceFolder}",
-            "preLaunchTask": "编译 main.cpp"
-          }
-        ]
-      }
-      ```
-
-      - `name`：调试配置名，显示在 Run and Debug 面板的下拉框
-      - `type: "cppvsdbg"`：Windows 上调试 MSVC 编译产物的调试器类型（MinGW 用 `cppdbg`）
-      - `request: "launch"`：启动新进程并调试（`attach` 则附加到已在运行的进程）
-      - `program`：要调试的 exe 路径，`${workspaceFolder}` 表示项目根目录
-      - `args` / `cwd`：传给程序的命令行参数、程序运行时的工作目录（影响用相对路径读文件）
-      - `preLaunchTask`：「编译 main.cpp」必须与 tasks.json 的 `label` **完全一致**——F5 时先自动编译，编译成功才启动调试
-
-   4. **④ 打断点调试**：在 `main.cpp` 行号左侧单击打红点 → `F5` 启动 → 自动编译并停在断点；`F10` 逐过程 / `F11` 逐语句单步，左侧面板查看变量与调用堆栈。改完代码再按 `F5`，自动重新编译后再进调试。
-
-   :::
-
-## 配置开发环境
-
-1. 如何配置 C++ 开发环境（纯 cl 路线）？
+4. 如何配置 C++ 开发环境(MSVC 编译器)？
 
    ::: details 查看答案
    从零到能一键编译、断点调试并输出 `.exe`，共 7 步：**安装环境 → 配置终端 → 创建项目 → 编写代码 → 一键编译（tasks.json）→ F5 调试（launch.json）→ 输出 .exe**。
