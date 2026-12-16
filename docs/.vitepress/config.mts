@@ -46,7 +46,7 @@ export default defineConfig({
         {
           text: "Math",
           items: [
-            { text: "Basic", link: "/notes/math/" },
+            { text: "Math", link: "/notes/math/" },
             { text: "GLM", link: "/notes/math/glm" },
           ],
         },

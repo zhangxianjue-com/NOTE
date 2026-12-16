@@ -26,7 +26,7 @@ checkout main
 merge CPP id: "Math"
 branch Math
 checkout Math
-commit id: "数学基础"
+commit id: "Math" desc: "数学基础" link: "/NOTE/notes/math/"
 commit id: "glm 数学库"
 checkout main
 merge Math id: "渲染器"
